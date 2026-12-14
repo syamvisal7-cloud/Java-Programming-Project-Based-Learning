@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canteen Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1fb;--card:#fff;--ink:#1d1a33;--mute:#6b6788;--brand:#3b2fc9;--brand2:#7b5cff;--hot:#ff9f1c;--line:#e3dff5;--ok:#1f9d6b;--bad:#d93f4f;--shadow:0 8px 30px #2a1f9a12}
+:root[data-theme="dark"]{--bg:#12102a;--card:#1c1940;--ink:#f1efff;--mute:#a29fc9;--brand:#9b8fff;--brand2:#6553ff;--hot:#ffb84d;--line:#322e66;--ok:#4cd9a0;--bad:#ff7a88;--shadow:0 8px 30px #0003}
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.55;background:var(--bg);color:var(--ink);min-height:100vh;transition:background .25s,color .25s}
+h1,h2,h3,.item>b{font-family:Fraunces,Georgia,serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{position:relative;overflow:hidden;text-align:center;color:#fff;padding:56px 18px 88px;background:linear-gradient(120deg,#3025a9,#7657ed,#bd4ce8);isolation:isolate}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#1c1747bd,#3b2fc955),var(--banner,none);background-position:center;background-size:cover;z-index:-1}
+.blob{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(38px);opacity:.24;pointer-events:none}
+.b1{background:#ff9f1c;left:-80px;top:-100px}.b2{background:#00d4ff;right:-70px;bottom:-130px}
+.tools{position:absolute;right:16px;top:14px;display:flex;gap:8px;z-index:2}
+.tools button{border:1px solid #ffffff55;background:#ffffff24;color:#fff;border-radius:22px;padding:7px 12px}
+header h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;font-weight:800;text-shadow:0 2px 18px #0005}
+.hand{font-family:cursive;font-style:italic}
+header .hand{font-size:1.15rem;margin-top:8px}
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:10px;background:var(--brand);color:white;padding:11px 18px;font-weight:700;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--brand);border:2px solid var(--line)}
+.btn.danger{background:var(--bad)}.btn.small{padding:7px 12px;font-size:.9rem}
+.cta .btn{background:#fff;color:#3b2fc9;box-shadow:0 8px 24px #0003}.cta .btn.glass{background:#ffffff25;color:#fff;border:1px solid #ffffff70}
+nav{position:sticky;top:8px;z-index:20;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:96%;margin:-29px auto 24px;padding:6px;border-radius:40px;background:var(--card);box-shadow:0 8px 30px #2a1f9a25}
+nav button{white-space:nowrap;border:0;background:transparent;color:var(--mute);font-weight:700;padding:10px 16px;border-radius:30px}
+nav button.on{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff}
+main{max-width:1100px;margin:0 auto 40px;padding:0 16px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+section.on{display:block;animation:appear .3s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:1.75rem;color:var(--brand);line-height:1.2;margin-bottom:6px}
+h3{font-family:Fraunces,serif;font-size:1.25rem;color:var(--brand);margin:26px 0 12px}
+.sub{color:var(--mute);margin-bottom:20px;max-width:65ch}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+label{display:grid;gap:6px;font-weight:700;font-size:.93rem}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--brand)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.stat{border:2px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:.9rem}
+.special{margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(120deg,#ffcf70,#ff7d72);color:#351900;font-weight:800}
+#tip{color:var(--brand);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:14px}
+.item{border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px;overflow:hidden;transition:.2s}
+.item:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+.ph{aspect-ratio:4/3;margin:-14px -14px 7px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(120deg,var(--line),var(--bg));color:var(--mute);font-weight:700;cursor:pointer;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover}
+.idb{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-size:.78rem;font-weight:800}
+.price{color:var(--mute);font-variant-numeric:tabular-nums}.item small{color:var(--mute);min-height:38px}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px}
+th{background:var(--brand);color:white;padding:12px 10px;text-align:left}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0;text-align:right}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
+tr.new td{background:#ffcf7040}
+.empty{color:var(--mute);padding:22px 0}
+.live{margin-top:14px;font-weight:700;color:var(--mute)}.live b{color:var(--ink);font-size:1.25rem}
+.done{display:none;margin-top:20px;padding:18px;border-radius:16px;border:2px solid var(--ok);color:var(--ok);font-weight:800;font-size:1.1rem}
+.done.on{display:block}.done small{display:block;color:var(--ink);font-weight:400;font-size:1rem;margin-top:4px}
+.bar{display:grid;grid-template-columns:minmax(90px,140px) 1fr 35px;align-items:center;gap:10px;margin:12px 0}
+.bar i{height:22px;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--brand2));display:block;min-width:2px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);background:var(--ok);color:#fff;padding:12px 22px;border-radius:30px;z-index:50;transition:transform .3s;max-width:90vw;text-align:center;font-weight:700;box-shadow:var(--shadow)}
+#toast.show{transform:translate(-50%,0)}#toast.bad{background:var(--bad)}
+footer{text-align:center;color:var(--mute);padding:0 16px 35px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(max-width:640px){body{font-size:15px}header{padding:60px 14px 78px}.tools{top:10px;right:10px}main{padding:0 10px}section{padding:18px;border-radius:16px}h2{font-size:1.5rem}nav button{padding:10px 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:10px}.ph{margin:-10px -10px 5px}.acts{flex-direction:column}.bar{grid-template-columns:85px 1fr 28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <div class="tools">
+    <button id="bannerBtn" type="button">Change banner</button>
+    <button id="resetBanner" type="button" hidden>Reset</button>
+    <button id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+  <h1>Canteen Management System</h1>
+  <p class="hand" id="greet">Fresh food, happy moments!</p>
+  <div class="cta">
+    <button class="btn" type="button" onclick="go('orders')">Order now</button>
+    <button class="btn glass" type="button" onclick="go('menu')">See the menu</button>
+  </div>
+</header>
+<nav id="nav" aria-label="Main navigation"></nav>
+<main>
+  <section id="home" class="on">
+    <h2>Welcome!</h2>
+    <p class="sub">Manage food items, customer orders and bills easily.</p>
+    <div class="special" id="special"></div>
+    <p class="hand" id="tip"></p>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><span>Orders</span></div>
+      <div class="stat"><b id="s2">₹0</b><span>Total sales</span></div>
+      <div class="stat"><b id="s3">0</b><span>Food items</span></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Add / Update Food</h2>
+    <p class="sub">Leave Food ID empty to add a new item. Enter an existing ID to update it, or select Edit on a card.</p>
+    <div class="form">
+      <label>Food ID (leave empty to add)<input id="fid" inputmode="numeric" placeholder="e.g. 2"></label>
+      <label>Food name<input id="fname" placeholder="e.g. Pongal" maxlength="60"></label>
+      <label>Price (₹)<input id="fprice" type="number" min="0" step="0.5" placeholder="e.g. 40"></label>
+    </div>
+    <div class="row"><button class="btn" type="button" id="saveFood">Save Food</button><button class="btn ghost" type="button" id="clearFood">Clear</button></div>
+    <h3>Available Food Items</h3>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="orders">
+    <h2>Place Customer Order</h2>
+    <p class="sub">Pick a food and quantity. The bill is calculated automatically.</p>
+    <div class="form">
+      <label>Customer name<input id="cname" placeholder="Your name" maxlength="80"></label>
+      <label>Select food<select id="osel"></select></label>
+      <label>Quantity<input id="oqty" type="number" min="1" step="1" value="1"></label>
+    </div>
+    <p class="live">Bill so far: <b id="live">₹0.00</b></p>
+    <div class="row"><button class="btn" type="button" id="placeOrder">Place Order</button></div>
+    <div class="done" id="done" aria-live="polite"></div>
+  </section>
+
+  <section id="billing">
+    <h2>Automatic Billing</h2>
+    <p class="sub">Every order is billed when it is placed.</p>
+    <div class="tw" id="bill"></div>
+  </section>
+
+  <section id="history">
+    <h2>Order History</h2>
+    <p class="sub">All saved orders. Search by customer or food name.</p>
+    <label style="max-width:340px;margin-bottom:14px">Search orders<input id="hq" placeholder="Search customer or food…"></label>
+    <div class="tw" id="hist"></div>
+  </section>
+
+  <section id="reports">
+    <h2>Sales Reports</h2>
+    <p class="sub">A summary of recorded canteen sales.</p>
+    <div class="stats">
+      <div class="stat"><b id="r1">0</b><span>Total orders</span></div>
+      <div class="stat"><b id="r2">₹0</b><span>Total sales</span></div>
+    </div>
+    <h3>Quantity sold per item</h3>
+    <div id="rep"></div>
+  </section>
+</main>
+<footer><div class="hand">Made with care by students</div><small>Menu photos can be added from your device. Your records are saved in this browser.</small></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="photoPicker" type="file" accept="image/*" hidden>
+<input id="bannerPicker" type="file" accept="image/*" hidden>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const money = value => "₹" + Number(value || 0).toFixed(2);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const descriptions = {
+  "idli":"Soft, steamed, and perfect for a fresh morning.",
+  "dosa":"Crisp edges with chutney on the side.",
+  "meals":"A filling traditional lunch.",
+  "fried rice":"Hot, flavourful rice with vegetables.",
+  "tea":"Freshly prepared and served hot."
+};
+const defaultFoods = [
+  {id:1,name:"Idli",price:30},
+  {id:2,name:"Dosa",price:50},
+  {id:3,name:"Meals",price:100},
+  {id:4,name:"Fried Rice",price:80},
+  {id:5,name:"Tea",price:15}
+];
+const defaultOrders = [
+  {id:1,cust:"siri",food:"Idli",qty:1,total:30},
+  {id:2,cust:"neha",food:"Meals",qty:3,total:300},
+  {id:3,cust:"varshini",food:"Idli",qty:2,total:60}
+];
+function load(key,fallback){
+  try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}
+  catch(error){return fallback;}
+}
+function store(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));}
+  catch(error){toast("Storage is full. Try using a smaller photo.",true);}
+}
+let foods=load("cf",defaultFoods);
+let orders=load("co",defaultOrders);
+let photos=load("cp",{});
+let current="home",lastOrder=0,deleteTimer=null;
+const tips=[
+  "Skipping breakfast? Grab an idli before class.",
+  "A warm cup of tea makes a nice study break.",
+  "Share a meal with a friend. It tastes better together.",
+  "Please return your plate. Our staff will thank you!"
+];
+const navItems=[["home","Home"],["menu","Food Menu"],["orders","Customer Orders"],["billing","Automatic Billing"],["history","Order History"],["reports","Sales Reports"]];
+navItems.forEach(([id,label])=>{
+  const button=document.createElement("button");
+  button.type="button";button.textContent=label;button.dataset.page=id;
+  button.addEventListener("click",()=>go(id));
+  $("nav").append(button);
+});
+function go(id){
+  if(!navItems.some(item=>item[0]===id))return;
+  current=id;
+  document.querySelectorAll("main section").forEach(section=>section.classList.toggle("on",section.id===id));
+  document.querySelectorAll("#nav button").forEach(button=>button.classList.toggle("on",button.dataset.page===id));
+  const active=$("nav").querySelector(`[data-page="${id}"]`);
+  if(active)active.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+  render();
+}
+function toast(message,bad=false){
+  const element=$("toast");element.textContent=message;element.classList.toggle("bad",bad);element.classList.add("show");
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>element.classList.remove("show"),2600);
+}
+function persist(){store("cf",foods);store("co",orders);}
+function render(){
+  if(current==="home")renderHome();
+  if(current==="menu")renderMenu();
+  if(current==="orders")fillFoodSelect();
+  if(current==="billing")renderBill();
+  if(current==="history")renderHistory();
+  if(current==="reports")renderReports();
+}
+function renderHome(){
+  const hour=new Date().getHours(),day=new Date().getDate();
+  $("greet").textContent=hour<11?"Good morning! The tea is hot and the dosa is crisp.":hour<16?"Good afternoon! Hungry? We saved you a seat.":hour<19?"Snack time! Something hot just came out.":"Good evening! Eat well and have a lovely day.";
+  const pick=foods.length?foods[day%foods.length]:null;
+  $("special").textContent=pick?`Today's pick: ${pick.name} at ${money(pick.price)}.`:"Add a few food items to see today's pick.";
+  $("tip").textContent="“"+tips[day%tips.length]+"”";
+  $("s1").textContent=orders.length;$("s2").textContent=money(totalSales());$("s3").textContent=foods.length;
+}
+function totalSales(){return orders.reduce((sum,order)=>sum+Number(order.total||0),0);}
+function renderMenu(){
+  $("grid").innerHTML=foods.length?foods.map(food=>{
+    const photo=photos[food.id];
+    const image=photo?`<img src="${photo}" alt="${escapeHTML(food.name)}">`:`<span>${escapeHTML(food.name)}<br><small>Tap to add photo</small></span>`;
+    return `<article class="item">
+      <div class="ph" data-photo-id="${food.id}" title="Tap to add or change photo">${image}</div>
+      <span class="idb">#${food.id}</span>
+      <b>${escapeHTML(food.name)}</b>
+      <small>${descriptions[food.name.toLowerCase()]||"Freshly prepared in our canteen."}</small>
+      <span class="price"><b>${money(food.price)}</b></span>
+      <div class="acts">
+        <button class="btn small edit-food" data-id="${food.id}" type="button">Edit</button>
+        <button class="btn small danger delete-food" data-id="${food.id}" type="button">Delete</button>
+      </div>
+    </article>`;
+  }).join(""):'<p class="empty">The menu is empty. Add your first food item above.</p>';
+}
+function clearFoodForm(){$("fid").value="";$("fname").value="";$("fprice").value="";}
+function saveFood(){
+  const id=$("fid").value.trim(),name=$("fname").value.trim(),price=Number($("fprice").value);
+  if(!name||$("fprice").value===""||!Number.isFinite(price)||price<0){toast("Enter a food name and a valid price.",true);return;}
+  if(id){
+    const item=foods.find(food=>food.id===Number(id));
+    if(!item){toast(`No food with ID ${id}. Leave the ID empty to add a new item.`,true);return;}
+    item.name=name;item.price=price;toast(name+" updated.");
+  }else{
+    const nextId=foods.reduce((max,food)=>Math.max(max,Number(food.id)||0),0)+1;
+    foods.push({id:nextId,name,price});toast(name+" added to the menu.");
+  }
+  persist();clearFoodForm();renderMenu();
+}
+function editFood(id){
+  const food=foods.find(item=>item.id===id);if(!food)return;
+  $("fid").value=food.id;$("fname").value=food.name;$("fprice").value=food.price;
+  $("fname").focus();window.scrollTo({top:0,behavior:"smooth"});
+}
+function deleteFood(id){
+  const food=foods.find(item=>item.id===id);if(!food)return;
+  if(!confirm(`Delete ${food.name} from the menu? Existing orders will remain in history.`))return;
+  foods=foods.filter(item=>item.id!==id);delete photos[id];store("cp",photos);persist();renderMenu();toast("Food item deleted.");
+}
+function fillFoodSelect(){
+  const select=$("osel"),previous=select.value;
+  select.innerHTML=foods.map(food=>`<option value="${food.id}">${escapeHTML(food.name)} — ${money(food.price)}</option>`).join("");
+  if(foods.some(food=>String(food.id)===previous))select.value=previous;
+  updateLiveBill();
+}
+function updateLiveBill(){
+  const food=foods.find(item=>item.id===Number($("osel").value));
+  const quantity=Math.floor(Number($("oqty").value)||0);
+  $("live").textContent=money(food&&quantity>0?food.price*quantity:0);
+}
+function placeOrder(){
+  const customer=$("cname").value.trim(),food=foods.find(item=>item.id===Number($("osel").value)),quantity=Math.floor(Number($("oqty").value));
+  if(!customer||!food||!Number.isFinite(quantity)||quantity<1){toast("Enter the customer name, choose a food and a quantity.",true);return;}
+  const id=orders.reduce((max,order)=>Math.max(max,Number(order.id)||0),0)+1,total=food.price*quantity;
+  orders.push({id,cust:customer,food:food.name,qty:quantity,total});lastOrder=id;persist();
+  $("done").innerHTML=`Order placed successfully! Total bill: ${money(total)}<small>Thank you, ${escapeHTML(customer.split(/\s+/)[0])}. Your token number is #${id}.</small><div class="row"><button class="btn" type="button" id="viewBill">View bill</button></div>`;
+  $("done").classList.add("on");$("viewBill").addEventListener("click",()=>go("billing"));
+  $("cname").value="";$("oqty").value="1";updateLiveBill();
+}
+function table(headers,rows){
+  if(!rows.length)return "";
+  return `<table><thead><tr>${headers.map(header=>`<th>${header}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+function orderRow(order){
+  return `<tr class="${order.id===lastOrder?"new":""}"><td>${order.id}</td><td>${escapeHTML(order.cust)}</td><td>${escapeHTML(order.food)}</td><td>${order.qty}</td><td>${money(order.total)}</td></tr>`;
+}
+function renderBill(){
+  $("bill").innerHTML=orders.length?table(["Order ID","Customer","Food","Quantity","Total Bill"],orders.map(orderRow)):'<p class="empty">Nothing to bill yet. Place an order and its bill appears here.</p>';
+}
+function renderHistory(){
+  const query=$("hq").value.trim().toLowerCase();
+  const filtered=orders.filter(order=>(order.cust+" "+order.food).toLowerCase().includes(query));
+  $("hist").innerHTML=filtered.length?table(["Order ID","Customer","Food","Quantity","Amount"],filtered.map(orderRow)):`<p class="empty">${orders.length?"No orders match that search.":"It's quiet here. The first order will show up here."}</p>`;
+}
+function renderReports(){
+  $("r1").textContent=orders.length;$("r2").textContent=money(totalSales());
+  const quantities={};orders.forEach(order=>quantities[order.food]=(quantities[order.food]||0)+Number(order.qty||0));
+  const entries=Object.entries(quantities).sort((a,b)=>b[1]-a[1]),max=entries.length?entries[0][1]:1;
+  $("rep").innerHTML=entries.length?entries.map(([name,quantity])=>`<div class="bar"><span>${escapeHTML(name)}</span><i style="width:${Math.max(2,quantity/max*100)}%"></i><b>${quantity}</b></div>`).join(""):'<p class="empty">No sales yet. Once orders come in, the chart will appear here.</p>';
+}
+function resizeImage(file,width,height,quality,callback){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const image=new Image();
+    image.onload=()=>{
+      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+      const scale=Math.max(width/image.width,height/image.height),w=image.width*scale,h=image.height*scale;
+      canvas.getContext("2d").drawImage(image,(width-w)/2,(height-h)/2,w,h);
+      callback(canvas.toDataURL("image/jpeg",quality));
+    };
+    image.onerror=()=>toast("Could not open that image.",true);image.src=reader.result;
+  };
+  reader.onerror=()=>toast("Could not read that image.",true);reader.readAsDataURL(file);
+}
+let selectedPhotoId=null;
+$("grid").addEventListener("click",event=>{
+  const photo=event.target.closest("[data-photo-id]");
+  const edit=event.target.closest(".edit-food");
+  const remove=event.target.closest(".delete-food");
+  if(photo){selectedPhotoId=Number(photo.dataset.photoId);$("photoPicker").click();}
+  if(edit)editFood(Number(edit.dataset.id));
+  if(remove)deleteFood(Number(remove.dataset.id));
+});
+$("photoPicker").addEventListener("change",event=>{
+  const file=event.target.files[0];if(!file||selectedPhotoId===null)return;
+  if(file.size>8*1024*1024){toast("Please choose an image smaller than 8 MB.",true);event.target.value="";return;}
+  resizeImage(file,640,480,.82,data=>{photos[selectedPhotoId]=data;store("cp",photos);renderMenu();toast("Food photo updated.");});
+  event.target.value="";
+});
+function setBanner(data){
+  document.documentElement.style.setProperty("--banner",data?`url("${data}")`:"none");
+  $("resetBanner").hidden=!data;
+}
+$("bannerBtn").addEventListener("click",()=>$("bannerPicker").click());
+$("bannerPicker").addEventListener("change",event=>{
+  const file=event.target.files[0];if(!file)return;
+  if(file.size>8*1024*1024){toast("Please choose an image smaller than 8 MB.",true);event.target.value="";return;}
+  resizeImage(file,1400,700,.8,data=>{store("cb",data);setBanner(data);toast("Banner updated.");});event.target.value="";
+});
+$("resetBanner").addEventListener("click",()=>{store("cb",null);setBanner(null);toast("Banner reset.");});
+function setTheme(theme){
+  document.documentElement.dataset.theme=theme;store("th",theme);
+  $("themeBtn").textContent=theme==="dark"?"☀️":"🌙";
+}
+$("themeBtn").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+$("saveFood").addEventListener("click",saveFood);
+$("clearFood").addEventListener("click",clearFoodForm);
+$("placeOrder").addEventListener("click",placeOrder);
+$("osel").addEventListener("change",updateLiveBill);
+$("oqty").addEventListener("input",updateLiveBill);
+$("hq").addEventListener("input",renderHistory);
+$("fprice").addEventListener("keydown",event=>{if(event.key==="Enter")saveFood();});
+$("fname").addEventListener("keydown",event=>{if(event.key==="Enter")saveFood();});
+setTheme(load("th","light"));
+setBanner(load("cb",null));
+render();go("home");
+</script>
+</body>
+</html>
